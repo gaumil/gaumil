@@ -61,6 +61,61 @@ body:has(main[inert]) { overflow: hidden; }
 .monogram span { margin: .29em 0 0 -.21em; font-size: .85em; }
 .monogram-small { width: 2.5rem; font-size: 1.25rem; }
 
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: .75rem;
+  color: #ffe9c2;
+  background: radial-gradient(ellipse at 50% 48%, #39202b, #1c1119 67%);
+  font: italic 1.15rem/1.4 var(--display);
+  transition: opacity .28s ease-out, visibility 0s .28s;
+}
+.loading-screen.is-ready { opacity: 0; visibility: hidden; pointer-events: none; }
+.loading-screen.is-ready .loading-lights span { animation: none; }
+.loading-lights {
+  position: relative;
+  display: flex;
+  justify-content: space-around;
+  align-items: start;
+  width: min(78vw, 310px);
+  height: 60px;
+  padding-inline: .25rem;
+}
+.loading-lights::before {
+  content: '';
+  position: absolute;
+  inset: -29px 0 auto;
+  height: 60px;
+  border-bottom: 1px solid #b99164c0;
+  border-radius: 0 0 50% 50%;
+}
+.loading-lights span {
+  position: relative;
+  top: var(--drop);
+  width: clamp(9px, 3vw, 15px);
+  aspect-ratio: .65;
+  border-radius: 45% 45% 50% 50%;
+  background: radial-gradient(at 42% 33%, #fff7df 0%, var(--bulb) 58%);
+  box-shadow: 0 1px 14px var(--bulb);
+  animation: bulb-twinkle 1.25s ease-in-out var(--delay) infinite alternate;
+}
+.loading-lights span::before {
+  content: '';
+  position: absolute;
+  inset: -4px 22% auto;
+  height: 5px;
+  border-radius: 2px 2px 0 0;
+  background: #8f6c4f;
+}
+@keyframes bulb-twinkle {
+  from { opacity: .46; }
+  to { opacity: 1; }
+}
+
 .entrance {
   position: fixed;
   inset: 0;
@@ -417,6 +472,62 @@ body:has(main[inert]) { overflow: hidden; }
 .countdown small { display: block; margin-top: .32rem; color: #f3d8bc; font-size: .82rem; }
 .countdown-section p { margin: 1.18rem 0 0; color: #e5c6ac; font-style: italic; }
 
+.photos-section { max-width: 940px; padding-bottom: 1rem; }
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.65rem, 2vw, 1.2rem);
+}
+.photo-link {
+  display: block;
+  overflow: hidden;
+  border: 1px solid #c99f75;
+  border-radius: .45rem;
+  padding: clamp(3px, .55vw, 7px);
+  background: #fff7ed;
+}
+.photo-wide { grid-column: 1 / -1; }
+.photo-link img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: .22rem;
+  background: #e7d3bd;
+}
+.photo-viewer {
+  width: fit-content;
+  max-width: calc(100% - 1rem);
+  max-height: calc(100% - 1rem);
+  border: 1px solid #b6884d;
+  border-radius: .65rem;
+  padding: .5rem;
+  background: var(--plum);
+  color: #fff0dc;
+}
+.photo-viewer::backdrop { background: #1e101be8; }
+body:has(.photo-viewer[open]) { overflow: hidden; }
+.photo-toolbar { display: flex; justify-content: end; margin-bottom: .25rem; }
+.photo-toolbar button {
+  width: 44px;
+  height: 44px;
+  border: 1px solid #b6884d;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  font: 1.45rem/1 var(--body);
+}
+.photo-viewer-image img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(86vw, 940px);
+  max-height: calc(100svh - 84px);
+  object-fit: contain;
+}
+@media (min-width: 620px) {
+  .photo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
 .footer { display: grid; justify-items: center; color: var(--wine); text-align: center; padding: 3rem 1rem; }
 .footer-names { margin: .8rem 0 .2rem; font: italic clamp(1.9rem, 6vw, 3rem)/1.1 var(--display); }
 
@@ -443,8 +554,22 @@ body:has(main[inert]) { overflow: hidden; }
 @media (max-height: 560px) {
   .hero-copy { padding-top: 4.8rem; }
 }
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-reveal {
+    transition: opacity .52s ease-out, translate .6s cubic-bezier(.2,.75,.3,1);
+    transition-delay: var(--reveal-delay, 0s);
+  }
+  .scroll-reveal:not(.is-revealed-on-scroll):not(:focus-within) {
+    opacity: 0;
+    translate: 0 18px;
+  }
+  .scroll-reveal:focus-within { transition: none; }
+  .date-card:nth-child(2), .photo-link:nth-child(even) { --reveal-delay: .07s; }
+  .date-card:nth-child(3) { --reveal-delay: .14s; }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  .loading-lights span { animation: none; }
   .diya-lights > span { animation: none; transform: translateX(-50%); }
 }
 

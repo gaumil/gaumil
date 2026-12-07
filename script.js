@@ -35,6 +35,20 @@ const sleepMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let entranceTimer;
 invitation.inert = true;
 
+const loadingScreen = document.querySelector('#loading-screen');
+const palaceArtwork = new Image();
+palaceArtwork.src = document.querySelector('#palace-preload').href;
+const palaceReady = palaceArtwork.decode().catch(() => {});
+let loadingTimeout;
+const loadingLimit = new Promise((resolve) => { loadingTimeout = window.setTimeout(resolve, 2200); });
+const loadingMinimum = new Promise((resolve) => window.setTimeout(resolve, sleepMotion.matches ? 0 : 600));
+Promise.all([loadingMinimum, Promise.race([palaceReady, loadingLimit])]).then(() => {
+  window.clearTimeout(loadingTimeout);
+  entrance.inert = false;
+  loadingScreen.setAttribute('aria-hidden', 'true');
+  loadingScreen.classList.add('is-ready');
+});
+
 function finishEntrance() {
   window.clearTimeout(entranceTimer);
   entrance.hidden = true;
@@ -291,9 +305,26 @@ playMusic.addEventListener('click', () => {
 audio.addEventListener('play', updateMusicButton);
 audio.addEventListener('pause', updateMusicButton);
 
+const photoViewer = document.querySelector('#photo-viewer');
+const photoViewerImage = photoViewer.querySelector('.photo-viewer-image');
+for (const link of document.querySelectorAll('.photo-link')) {
+  link.setAttribute('aria-haspopup', 'dialog');
+  link.addEventListener('click', (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const image = link.querySelector('img').cloneNode();
+    image.loading = 'eager';
+    photoViewerImage.replaceChildren(image);
+    photoViewer.showModal();
+  });
+}
+photoViewer.addEventListener('close', () => photoViewerImage.replaceChildren());
+
 const translated = [...document.querySelectorAll('[data-gu]')].map((node) => [node, node.textContent]);
 const translatedLabels = [...document.querySelectorAll('[data-gu-label]')]
   .map((node) => [node, node.getAttribute('aria-label')]);
+const translatedPhotos = [...document.querySelectorAll('[data-gu-alt]')]
+  .map((node) => [node, node.alt]);
 const englishTitle = document.title;
 const language = document.querySelector('#language');
 language.addEventListener('click', () => {
@@ -306,8 +337,27 @@ language.addEventListener('click', () => {
   for (const [node, english] of translatedLabels) {
     node.setAttribute('aria-label', i18n(english, node.dataset.guLabel));
   }
+  for (const [node, english] of translatedPhotos) node.alt = i18n(english, node.dataset.guAlt);
   document.title = i18n(englishTitle, 'ગૌતિશા અને રોમિલ | લગ્નનું આમંત્રણ');
   scratchCards.forEach(updateScratchLabel);
   updateMusicButton();
   updateCountdown();
 });
+
+if ('IntersectionObserver' in window) {
+  const revealOnScroll = new IntersectionObserver((entries, observer) => {
+    for (const { isIntersecting, target } of entries) {
+      if (!isIntersecting) continue;
+      target.classList.add('is-revealed-on-scroll');
+      observer.unobserve(target);
+    }
+  }, { rootMargin: '0px 0px -4% 0px', threshold: .08 });
+
+  const revealTargets = document.querySelectorAll(
+    '.section-heading, .date-card, .invitation-card, .event, .countdown-section > *, .photo-link, .footer',
+  );
+  for (const target of revealTargets) {
+    target.classList.add('scroll-reveal');
+    revealOnScroll.observe(target);
+  }
+}
