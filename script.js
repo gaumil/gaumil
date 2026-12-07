@@ -81,7 +81,13 @@ document.querySelector('#replay').addEventListener('click', () => {
   gate.focus({ preventScroll: true });
 });
 
-const scratchCards = [...document.querySelectorAll('.scratch')];
+const dateCards = document.querySelector('.date-cards');
+const scratchCards = [...dateCards.querySelectorAll('.scratch')];
+function stopScratchDemo(event) {
+  if (event.target.closest('.scratch')) dateCards.classList.add('has-scratch-interaction');
+}
+dateCards.addEventListener('pointerdown', stopScratchDemo);
+dateCards.addEventListener('click', stopScratchDemo);
 const dateResult = document.querySelector('#date-result');
 const scratchLabels = {
   day: ['day', 'દિવસ'], month: ['month', 'મહિનો'], year: ['year', 'વર્ષ'],
@@ -353,8 +359,17 @@ if ('IntersectionObserver' in window) {
     }
   }, { rootMargin: '0px 0px -4% 0px', threshold: .08 });
 
+  const invitationCard = document.querySelector('.invitation-card');
+  invitationCard.classList.add('has-fold-animation');
+  const openCardOnScroll = new IntersectionObserver((entries, observer) => {
+    if (!entries.some(({ isIntersecting }) => isIntersecting)) return;
+    invitationCard.classList.add('is-revealed-on-scroll');
+    observer.disconnect();
+  }, { rootMargin: '0px 0px -100px 0px' });
+  openCardOnScroll.observe(invitationCard.querySelector('.card-names i'));
+
   const revealTargets = document.querySelectorAll(
-    '.section-heading, .date-card, .invitation-card, .event, .countdown-section > *, .photo-link, .footer',
+    '.section-heading, .date-card, .event, .countdown-section > *, .photo-link, .footer',
   );
   for (const target of revealTargets) {
     target.classList.add('scroll-reveal');

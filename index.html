@@ -59,10 +59,22 @@
   </section>
 
   <main id="invitation">
+    <div class="falling-petals" aria-hidden="true">
+      <span style="--x: 4%; --sway: 5vw; --fall-time: 21s; --phase: -3s"></span>
+      <span style="--x: 12%; --sway: -4vw; --fall-time: 17s; --phase: -10s"></span>
+      <span style="--x: 20%; --sway: 7vw; --fall-time: 24s; --phase: -18s"></span>
+      <span style="--x: 32%; --sway: -6vw; --fall-time: 20s; --phase: -7s"></span>
+      <span style="--x: 45%; --sway: 4vw; --fall-time: 23s; --phase: -15s"></span>
+      <span style="--x: 56%; --sway: -5vw; --fall-time: 18s; --phase: -9s"></span>
+      <span style="--x: 67%; --sway: 6vw; --fall-time: 22s; --phase: -2s"></span>
+      <span style="--x: 77%; --sway: 4vw; --fall-time: 19s; --phase: -13s"></span>
+      <span style="--x: 89%; --sway: -7vw; --fall-time: 24s; --phase: -8s"></span>
+      <span style="--x: 95%; --sway: -4vw; --fall-time: 20s; --phase: -17s"></span>
+    </div>
     <section class="hero" aria-labelledby="couple">
       <div class="hero-image" aria-hidden="true"></div>
       <header class="site-header">
-        <span class="monogram monogram-small" aria-hidden="true">G<span>R</span></span>
+        <span class="monogram monogram-small" aria-hidden="true"><span class="monogram-letters">G<span>R</span></span></span>
         <div class="site-actions">
           <button type="button" id="language" class="language-button" aria-label="View in Gujarati" lang="gu">ગુજરાતી</button>
           <button type="button" id="music" class="music-button" aria-label="Play music" aria-pressed="false"><span aria-hidden="true"></span></button>
@@ -84,7 +96,19 @@
           <p data-gu="તારીખ જોવા માટે કાર્ડ પર આંગળી ફેરવો અથવા ટૅપ કરો.">Scratch or tap the cards to reveal the date.</p>
         </div>
         <div class="date-cards">
-          <div class="date-card"><button type="button" class="scratch" data-part="day" aria-label="Reveal day"><span aria-hidden="true">11</span><canvas aria-hidden="true"></canvas></button><span class="eyebrow" data-gu="દિવસ">Day</span></div>
+          <div class="date-card">
+            <button type="button" class="scratch" data-part="day" aria-label="Reveal day">
+              <span aria-hidden="true">11</span>
+              <canvas aria-hidden="true"></canvas>
+              <svg class="scratch-demo" viewBox="0 0 110 90" aria-hidden="true" focusable="false">
+                <path class="scratch-demo-trail" d="M22 54 L44 27 L37 54 L64 28 L57 54 L82 32" pathLength="100"></path>
+                <g class="scratch-demo-hand">
+                  <path d="M0 13V3a3 3 0 0 1 6 0v8h7a6 6 0 0 1 6 6l-2 8H4l-7-8a3 3 0 0 1 3-4Z"></path>
+                </g>
+              </svg>
+            </button>
+            <span class="eyebrow" data-gu="દિવસ">Day</span>
+          </div>
           <div class="date-card"><button type="button" class="scratch" data-part="month" aria-label="Reveal month"><span aria-hidden="true" data-gu="ફેબ્રુઆરી">February</span><canvas aria-hidden="true"></canvas></button><span class="eyebrow" data-gu="મહિનો">Month</span></div>
           <div class="date-card"><button type="button" class="scratch" data-part="year" aria-label="Reveal year"><span aria-hidden="true">2027</span><canvas aria-hidden="true"></canvas></button><span class="eyebrow" data-gu="વર્ષ">Year</span></div>
         </div>
@@ -96,10 +120,15 @@
 
       <section class="section invitation-section" aria-label="Wedding invitation" data-gu-label="લગ્નનું આમંત્રણ">
         <div class="invitation-card">
-          <span class="monogram" aria-hidden="true">G<span>R</span></span>
+          <span class="monogram" aria-hidden="true"><span class="monogram-letters">G<span>R</span></span></span>
           <p data-gu="પરિવાર સાથે અમારા લગ્ન પ્રસંગે આપને હાર્દિક આમંત્રણ પાઠવીએ છીએ.">Together with our families, we invite you to celebrate our wedding.</p>
           <p class="card-names"><span data-gu="ગૌતિશા">Gautisha</span><i>&amp;</i><span data-gu="રોમિલ">Romil</span></p>
           <time datetime="2027-02-11" data-gu="ગુરુવાર, 11 ફેબ્રુઆરી 2027">Thursday, 11 February 2027</time>
+          <div class="invitation-fold" aria-hidden="true">
+            <span class="invitation-flap invitation-flap-left"></span>
+            <span class="invitation-flap invitation-flap-right"></span>
+            <span class="monogram invitation-fold-seal"><span class="monogram-letters">G<span>R</span></span></span>
+          </div>
         </div>
       </section>
 
@@ -168,7 +197,7 @@
         </dialog>
       </section>
       <footer class="footer">
-        <span class="monogram" aria-hidden="true">G<span>R</span></span>
+        <span class="monogram" aria-hidden="true"><span class="monogram-letters">G<span>R</span></span></span>
         <p class="footer-names"><span data-gu="ગૌતિશા">Gautisha</span> &amp; <span data-gu="રોમિલ">Romil</span></p>
         <button type="button" class="text-button" id="replay" data-gu="દરવાજા ફરી ખોલો">Replay the entrance</button>
       </footer>
